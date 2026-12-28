@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="deadbot-mode" content="static">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeadBot · Your Dead Playlist</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="DeadBot">
+  <meta name="theme-color" content="#120f1a">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="40" height="40"><div><h1>DeadBot</h1><p>Your favorite Dead songs, in the versions fans love most</p></div></div>
+    <div class="top-actions">
+      <span id="count" class="count">0 songs</span>
+      <button id="libBtn">📚 Library</button>
+      <button id="addBtn" class="primary">+ Add songs</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="empty" class="empty">
+      <h2>Build your Dead playlist</h2>
+      <p>Pick as many Grateful Dead songs as you like. For each one DeadBot finds the three live versions fans voted best on HeadyVersion and plays them from the Internet Archive.</p>
+      <button id="emptyAdd" class="primary">Choose songs</button>
+    </div>
+    <div id="sortbar" class="sortbar" hidden>
+      <div class="seg" role="group" aria-label="Sort">
+        <button data-sort="manual">Manual</button><button data-sort="name">Name</button><button data-sort="date">Show date</button><button data-sort="votes">Fan votes</button><button data-sort="ai" class="aibtn">✨ AI Set List</button>
+      </div>
+      <div id="sortNote" class="sortnote"></div>
+    </div>
+    <div id="savedbar" class="savedbar" hidden>
+      <button id="backBtn" class="ghost">← My songs</button>
+      <div class="savedtitle"><div class="savedkicker">📼 From your library</div><h2 id="savedName"></h2><div id="savedSub" class="muted"></div></div>
+      <button id="renameBtn">Rename</button>
+    </div>
+    <div id="showtabs" class="showtabs" hidden></div>
+    <ol id="list" class="list"></ol>
+    <p class="credit">Rankings: fan votes on <a href="https://headyversion.com" target="_blank" rel="noopener">headyversion.com</a>. Audio: <a href="https://archive.org/details/GratefulDead" target="_blank" rel="noopener">Internet Archive Grateful Dead collection</a>.</p>
+  </main>
+
+  <footer class="player" id="player">
+    <div class="np"><div id="npTitle" class="np-title">Nothing playing</div><div id="npSub" class="np-sub">Add songs and press play</div></div>
+    <div class="controls">
+      <button id="prev" title="Previous (Shift+←)" aria-label="Previous">⏮</button>
+      <button id="play" class="play" title="Play/pause (Space)" aria-label="Play">▶</button>
+      <button id="next" title="Next (Shift+→)" aria-label="Next">⏭</button>
+    </div>
+    <div class="seek"><span id="cur">0:00</span><input id="bar" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="dur">0:00</span></div>
+    <audio id="audio" preload="none"></audio>
+  </footer>
+
+  <dialog id="picker">
+    <form method="dialog" class="picker">
+      <div class="picker-head">
+        <h2>Add songs <small id="pickCount"></small></h2>
+        <button value="close" class="ghost" aria-label="Close">✕</button>
+      </div>
+      <input id="search" type="search" placeholder="Search 360+ Dead songs…" autocomplete="off">
+      <div class="sort">Sort: <label><input type="radio" name="sort" value="pop" checked> most voted</label> <label><input type="radio" name="sort" value="az"> A–Z</label></div>
+      <ul id="songs" class="songs"></ul>
+      <div class="picker-foot"><span id="pickMsg"></span><button value="close" class="primary">Done</button></div>
+    </form>
+  </dialog>
+  <dialog id="info" class="sheet">
+    <form method="dialog" class="sheet-inner">
+      <div class="grab" aria-hidden="true"></div>
+      <button value="close" class="ghost sheet-x" aria-label="Close">✕</button>
+      <div id="infoBody" class="ibody"></div>
+    </form>
+  </dialog>
+  <dialog id="library">
+    <form method="dialog" class="picker">
+      <div class="picker-head"><h2>📚 Show library</h2><button value="close" class="ghost" aria-label="Close">✕</button></div>
+      <p class="libnote" id="libNote">Saved AI set lists. Everyone using this DeadBot shares this library.</p>
+      <ul id="libList" class="liblist"></ul>
+    </form>
+  </dialog>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
